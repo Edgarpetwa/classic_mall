@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Mall - Management Suite Alerts</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'mall-navy': '#00284e',
+            'mall-gold': '#f1c40f',
+            'mall-red': '#e74c3c',
+            'mall-orange': '#f39c12',
+            'mall-bg-light': '#f8f9fa',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'twelve': '12px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layouts">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #C5A059;
+    }
+    /* Custom shadow for cards to match mobile UI feel */
+    .card-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    /* Fixed bottom navigation styling */
+    .bottom-nav {
+      border-top: 1px solid rgba(0,0,0,0.1);
+      background-color: #C5A059;
+    }
+    /* Scroll padding to prevent content from being hidden by fixed footer */
+    .content-wrapper {
+      padding-bottom: 80px;
+    }
+    /* Active tab style */
+    .tab-active {
+      background-color: #f1c40f;
+      color: #00284e;
+    }
+    .tab-inactive {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+    /* Left border accent for urgency */
+    .border-l-accent-red {
+      border-left: 4px solid #e74c3c;
+    }
+    .border-l-accent-orange {
+      border-left: 4px solid #f39c12;
+    }
+    .border-l-accent-blue {
+      border-left: 4px solid #00284e;
+    }
+    .luxury-card {
+      background-color: #D4AF37; /* Slightly different gold for cards for depth */
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body class="min-h-screen" style="background-color: #C5A059;">
+<!-- BEGIN: Main Header -->
+<header class="bg-mall-navy text-white p-6 rounded-b-3xl">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
+<svg class="h-6 w-6 text-mall-gold" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-xl font-bold">Classic Mall</h1>
+<p class="text-[10px] uppercase tracking-widest text-mall-gold font-semibold">Management Suite</p>
+</div>
+</div>
+<button class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- BEGIN: Top Navigation Tabs -->
+<nav class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap tab-active">All Alerts</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap tab-inactive border border-white/10">Overdue</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap tab-inactive border border-white/10">Expiring Soon</button>
+</nav>
+<!-- END: Top Navigation Tabs -->
+</header>
+<!-- END: Main Header -->
+<main class="content-wrapper p-4 space-y-8">
+<!-- BEGIN: Overdue Section -->
+<section data-purpose="section-overdue">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center text-mall-red">
+<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-mall-navy">Overdue Contracts</h2>
+</div>
+<span class="text-[10px] font-bold text-mall-red bg-red-50 px-2 py-1 rounded-md uppercase">Immediate Action</span>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="rounded-twelve card-shadow border-l-accent-red p-4 border border-gray-100 luxury-card">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-mall-navy">Luxury Boutique - Unit 104</h3>
+<span class="text-[10px] font-bold text-mall-red bg-red-50 px-2 py-0.5 rounded-full">5 Days Overdue</span>
+</div>
+<p class="text-sm text-gray-500 mb-4 pb-4 border-b border-gray-100">Expired Oct 12, 2023</p>
+<div class="flex gap-2">
+<button class="flex-grow bg-mall-navy text-white py-2.5 rounded-twelve text-sm font-bold">View Details</button>
+<button class="px-6 py-2.5 border border-gray-200 text-mall-navy rounded-twelve text-sm font-bold">Notice</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="rounded-twelve card-shadow border-l-accent-red p-4 border border-gray-100 luxury-card">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-mall-navy">Gourmet Garden Cafe</h3>
+<span class="text-[10px] font-bold text-mall-red bg-red-50 px-2 py-0.5 rounded-full">2 Days Overdue</span>
+</div>
+<p class="text-sm text-gray-500 mb-4 pb-4 border-b border-gray-100">Expired Oct 15, 2023</p>
+<div class="flex gap-2">
+<button class="flex-grow bg-mall-navy text-white py-2.5 rounded-twelve text-sm font-bold">View Details</button>
+<button class="px-6 py-2.5 border border-gray-200 text-mall-navy rounded-twelve text-sm font-bold">Notice</button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Overdue Section -->
+<!-- BEGIN: Expiring Section -->
+<section data-purpose="section-expiring">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center text-mall-orange">
+<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-mall-navy">Expiring in 7 Days</h2>
+</div>
+<div class="rounded-twelve card-shadow border-l-accent-orange p-4 border border-gray-100 luxury-card">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-mall-navy">Urban Wear Styles</h3>
+<span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Urgent</span>
+</div>
+<p class="text-sm text-gray-500 mb-4 pb-4 border-b border-gray-100">Expires Oct 24, 2023</p>
+<div class="flex gap-2">
+<button class="flex-grow bg-mall-navy text-white py-2.5 rounded-twelve text-sm font-bold">Renewal Options</button>
+<button class="px-6 py-2.5 border border-gray-200 text-mall-navy rounded-twelve text-sm font-bold">Remind</button>
+</div>
+</div>
+</section>
+<!-- END: Expiring Section -->
+<!-- BEGIN: Upcoming Section -->
+<section data-purpose="section-upcoming">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center text-mall-navy">
+<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-mall-navy">Upcoming Expirations (30 Days)</h2>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="rounded-twelve card-shadow border-l-accent-blue p-4 border border-gray-100 flex justify-between items-center luxury-card">
+<div>
+<h3 class="font-bold text-mall-navy">Tech Haven</h3>
+<p class="text-sm text-gray-500">Expires Nov 12, 2023</p>
+</div>
+<button class="px-6 py-2 bg-gray-100 text-mall-navy rounded-twelve text-sm font-bold">View</button>
+</div>
+<!-- Item 2 -->
+<div class="rounded-twelve card-shadow border-l-accent-blue p-4 border border-gray-100 flex justify-between items-center luxury-card">
+<div>
+<h3 class="font-bold text-mall-navy">Jewels &amp; Co.</h3>
+<p class="text-sm text-gray-500">Expires Nov 18, 2023</p>
+</div>
+<button class="px-6 py-2 bg-gray-100 text-mall-navy rounded-twelve text-sm font-bold">View</button>
+</div>
+</div>
+</section>
+<!-- END: Upcoming Section -->
+</main>
+<!-- BEGIN: Bottom Navigation -->
+<footer class="bottom-nav fixed bottom-0 left-0 right-0 h-20 px-6 flex items-center justify-between z-50" style="background-color: #C5A059;">
+<div class="flex flex-col items-center gap-1 opacity-40">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-mall-navy">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase">Contracts</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase">Profile</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.21.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase">Settings</span>
+</div>
+</footer>
+<!-- END: Bottom Navigation -->
+</body></html>

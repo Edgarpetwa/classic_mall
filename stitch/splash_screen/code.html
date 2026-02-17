@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Mall - Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#001f3d",
+              "background-light": "#f5f7f8",
+              "background-dark": "#0f1923",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .premium-gradient {
+        background: linear-gradient(180deg, #002d58 0%, #001f3d 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display antialiased">
+<!-- Main Splash Screen Container -->
+<div class="relative flex min-h-screen w-full flex-col premium-gradient overflow-hidden">
+<!-- Top Status Bar Area (Mockup) -->
+<div class="flex items-center justify-between px-6 py-4 opacity-40">
+<span class="text-white text-xs font-medium">9:41</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-[16px] text-white">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px] text-white">wifi</span>
+<span class="material-symbols-outlined text-[16px] text-white">battery_full</span>
+</div>
+</div>
+<!-- Central Content Area -->
+<div class="flex flex-1 flex-col items-center justify-center px-8">
+<!-- Logo Icon Container -->
+<div class="mb-8 flex h-32 w-32 items-center justify-center rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 shadow-2xl">
+<div class="flex h-24 w-24 items-center justify-center rounded-lg bg-white shadow-lg">
+<span class="material-symbols-outlined text-primary text-[64px]" style="font-variation-settings: 'FILL' 1, 'wght' 700;">
+                        domain
+                    </span>
+</div>
+</div>
+<!-- Brand Typography -->
+<div class="text-center">
+<h1 class="text-white text-4xl font-bold tracking-tight mb-3">
+                    Classic Mall
+                </h1>
+<p class="text-white/60 text-sm font-medium tracking-[0.1em] uppercase">
+                    Smart Tenant &amp; Contract Management
+                </p>
+</div>
+</div>
+<!-- Footer / Loading Area -->
+<div class="w-full max-w-xs mx-auto pb-20 px-4">
+<div class="flex flex-col gap-3">
+<div class="flex justify-center">
+<p class="text-white/40 text-xs font-medium tracking-widest uppercase">Initializing</p>
+</div>
+<!-- Loading Bar Component -->
+<div class="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+<div class="h-full bg-white rounded-full" style="width: 35%;"></div>
+</div>
+</div>
+</div>
+<!-- Subtle Background Decorative Element -->
+<div class="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-white/5 blur-3xl"></div>
+<div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/50 blur-3xl"></div>
+</div>
+</body></html>

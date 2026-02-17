@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Details - Classic Mall</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001f3d",
+                        "accent-gold": "#D4AF37",
+                        "accent-gold-light": "#F4E3A1",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1923",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-primary min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-primary text-white px-4 py-4 flex items-center justify-between shadow-md">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">Tenant Details</h1>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Profile Summary Card -->
+<div class="px-4 mt-6">
+<div class="bg-white dark:bg-primary/10 rounded-xl p-6 shadow-sm border border-primary/5">
+<div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+<div class="size-24 rounded-xl bg-primary/5 flex items-center justify-center border-2 border-accent-gold/20 overflow-hidden shrink-0">
+<img alt="Luxury boutique storefront" class="w-full h-full object-cover" data-alt="Luxury boutique storefront with gold signage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKZEIl1aSJLIsf56mZY3bau6VJpFIoNBRHVm82t88nIyCi7NpO4W-VGD-m8dMfuj-uaPJDSXq3hpFR9d9YMxeoGX_PJyKmKEKSTAuLZT-3ly3hdqowLvwvZdwdQpzWLgBUhCuShlNft8G7_CEYmx8vb-nn0J9-2bFeIRpkKD72JpXX9xY5_P0beiV1PaG4mDbKJB06RqV5fglPN1XmHBXD8eQiFcJA7oe-8yYNsfDN8hy1nZZPBcLD-A8EM973zYrCIB9WOrWBRZE"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="bg-accent-gold/10 text-accent-gold text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded">Premium Tenant</span>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded">Active</span>
+</div>
+<h2 class="text-2xl font-bold text-primary dark:text-white leading-tight">Aurelius Fine Jewelry</h2>
+<p class="text-primary/60 dark:text-white/60 font-medium">Shop Number: <span class="text-accent-gold">L1-104B</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Information -->
+<div class="px-4 mt-6">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary/40 dark:text-white/40 mb-3 px-1">Contact Information</h3>
+<div class="bg-white dark:bg-primary/10 rounded-xl divide-y divide-primary/5 shadow-sm border border-primary/5">
+<div class="p-4 flex items-center justify-between">
+<div>
+<p class="text-xs text-primary/50 dark:text-white/50 mb-1">Full Name</p>
+<p class="font-semibold">Jonathan H. Sterling</p>
+</div>
+<span class="material-symbols-outlined text-primary/30">person</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<p class="text-xs text-primary/50 dark:text-white/50 mb-1">Phone Number</p>
+<p class="font-semibold">+1 (555) 123-4567</p>
+</div>
+<button class="size-10 rounded-full bg-primary/5 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">call</span>
+</button>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<p class="text-xs text-primary/50 dark:text-white/50 mb-1">Email Address</p>
+<p class="font-semibold">sterling@aureliusjewelry.com</p>
+</div>
+<button class="size-10 rounded-full bg-primary/5 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">mail</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contract & Financials -->
+<div class="px-4 mt-6">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary/40 dark:text-white/40 mb-3 px-1">Lease &amp; Financials</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Contract Dates -->
+<div class="bg-white dark:bg-primary/10 rounded-xl p-4 shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-4">
+<p class="text-xs font-bold text-primary/40">CONTRACT DATES</p>
+<span class="material-symbols-outlined text-primary/30">calendar_today</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs text-primary/50 mb-1">Start Date</p>
+<p class="font-bold">Jan 01, 2023</p>
+</div>
+<div>
+<p class="text-xs text-primary/50 mb-1">End Date</p>
+<p class="font-bold text-red-600">Dec 31, 2025</p>
+</div>
+</div>
+<div class="mt-4 w-full bg-primary/5 h-2 rounded-full overflow-hidden">
+<div class="bg-accent-gold h-full w-2/3"></div>
+</div>
+<p class="text-[10px] text-primary/40 mt-2 font-medium">67% OF LEASE TERM COMPLETED</p>
+</div>
+<!-- Rent Amounts -->
+<div class="bg-white dark:bg-primary/10 rounded-xl p-4 shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-4">
+<p class="text-xs font-bold text-primary/40">FINANCIAL SUMMARY</p>
+<span class="material-symbols-outlined text-primary/30">payments</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs text-primary/50 mb-1">Monthly Rent</p>
+<p class="font-bold text-lg">$8,450.00</p>
+</div>
+<div>
+<p class="text-xs text-primary/50 mb-1">Security Deposit</p>
+<p class="font-bold text-lg">$25,000.00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div class="px-4 mt-6">
+<div class="bg-white dark:bg-primary/10 rounded-xl p-4 shadow-sm border border-primary/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-bold text-sm">Lease_Agreement_2023.pdf</p>
+<p class="text-[10px] text-primary/40 font-medium">Updated 3 months ago • 2.4 MB</p>
+</div>
+</div>
+<button class="px-4 py-2 rounded-lg bg-primary/5 text-primary text-xs font-bold hover:bg-primary/10 transition-colors">
+                    VIEW
+                </button>
+</div>
+</div>
+<!-- Utility Actions -->
+<div class="px-4 mt-6 grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 rounded-lg border border-primary/10 bg-white text-primary font-bold text-sm shadow-sm">
+<span class="material-symbols-outlined text-lg">edit</span>
+                Edit Profile
+            </button>
+<button class="flex items-center justify-center gap-2 py-3 rounded-lg border border-primary/10 bg-white text-primary font-bold text-sm shadow-sm">
+<span class="material-symbols-outlined text-lg">notifications</span>
+                Send Reminder
+            </button>
+</div>
+</main>
+<!-- Footer Action -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark p-4 border-t border-primary/10 z-50">
+<button class="gold-gradient w-full py-4 rounded-xl text-white font-bold tracking-wider shadow-lg shadow-accent-gold/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">history_edu</span>
+            RENEW CONTRACT
+        </button>
+</div>
+<!-- Bottom Nav Bar Component -->
+<nav class="fixed bottom-0 left-0 right-0 hidden">
+<!-- Hidden as it's typically for top-level navigation, while this is a detail screen -->
+</nav>
+</body></html>

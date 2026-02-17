@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Renew Contract - Classic Mall</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#001f3d',
+              gold: '#c9a15c',
+              lightBg: '#C5A059',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'twelve': '12px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    body {
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom shadow for cards to match mobile UI feel */
+    .card-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+    /* Specific styling for the mall image overlay gradient */
+    .image-overlay {
+      background: linear-gradient(to top, rgba(0, 31, 61, 0.9) 0%, rgba(0, 31, 61, 0) 60%);
+    }
+  </style>
+</head>
+<body class="font-sans text-brand-dark antialiased" style="background-color: #C5A059;">
+<!-- BEGIN: Navigation Header -->
+<header class="bg-brand-dark text-white px-4 py-4 flex items-center sticky top-0 z-50">
+<button aria-label="Go back" class="p-2 mr-2">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<h1 class="text-lg font-semibold flex-1 text-center pr-8">Renew Contract</h1>
+</header>
+<!-- END: Navigation Header -->
+<main class="max-w-md mx-auto pb-32">
+<!-- BEGIN: Hero Image Section -->
+<section class="px-4 py-4" data-purpose="hero-banner">
+<div class="relative h-48 rounded-twelve overflow-hidden">
+<img alt="Classic Mall Interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD86FiQ6duWp0Crfv9_sxePRcXjT4lPcShcQFBYuuXKGzFipZIrE4nKs-6YAibKJpIX6psPzaQDqtXfOpWC0ChyUaj0YvXNqpBhA3zhSPOoSDIcQJ8P9l62pHtrRb8BqaswisWWyGlqBzjm5lB_uqYOqVU21ejqTbWLR551wW921y1ICWxOZh9LF_TFLdR2eV1uZVYenkFaPrWbWbf3vi0uLbkrhJZvN6gbvpeZmsBKHdKezQlGZPhGGLMLopebyPJ715x3atsgSvc"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-4">
+<span class="text-xs font-bold text-brand-gold tracking-wider uppercase">Currently Viewing</span>
+<h2 class="text-xl font-bold text-white">Unit 402 - Classic Mall</h2>
+</div>
+</div>
+</section>
+<!-- END: Hero Image Section -->
+<!-- BEGIN: Old Contract Summary -->
+<section class="px-4 mb-6" data-purpose="old-contract-summary">
+<h3 class="text-xs font-bold text-slate-500 tracking-widest uppercase mb-3 px-1">Old Contract Summary</h3>
+<div class="p-5 rounded-twelve border border-slate-100 card-shadow" style="background-color: #D4B67E; border-color: rgba(0,0,0,0.1);">
+<div class="grid grid-cols-2 gap-y-4">
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Tenant</p>
+<p class="text-sm font-semibold text-brand-dark">Elite Boutiques</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Previous Rent</p>
+<p class="text-sm font-semibold text-brand-dark">$4,500.00/mo</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Term</p>
+<p class="text-sm font-semibold text-brand-dark">Jan 2023 - Dec 2023</p>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Status</p>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-orange-500"></span>
+<p class="text-sm font-semibold text-orange-500">Expiring Soon</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Old Contract Summary -->
+<!-- BEGIN: Renewal Details Form -->
+<section class="px-4 space-y-5" data-purpose="renewal-form">
+<h3 class="text-xs font-bold text-slate-500 tracking-widest uppercase px-1">Renewal Details</h3>
+<!-- Date Pickers -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-brand-dark uppercase px-1">New Start Date</label>
+<div class="relative">
+<input class="w-full bg-white border border-slate-200 rounded-twelve px-4 py-3 text-sm focus:ring-brand-gold focus:border-brand-gold transition-all" placeholder="DD/MM/YYYY" type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-brand-dark uppercase px-1">New End Date</label>
+<div class="relative">
+<input class="w-full bg-white border border-red-200 rounded-twelve px-4 py-3 text-sm focus:ring-red-300 focus:border-red-300 transition-all" placeholder="DD/MM/YYYY" type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<span class="text-[10px] text-red-500 px-1 font-medium">End date must be after start date.</span>
+</div>
+</div>
+<!-- Monthly Rent -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-brand-dark uppercase px-1">Updated Monthly Rent</label>
+<div class="flex items-center bg-white border border-slate-200 rounded-twelve px-4 py-4 card-shadow">
+<span class="text-slate-400 font-medium mr-2">$</span>
+<input class="flex-1 border-none p-0 text-lg font-bold text-slate-500 focus:ring-0" placeholder="0.00" type="text" value="0.00"/>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">USD / MONTH</span>
+</div>
+</div>
+<!-- Renewal Notes -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-brand-dark uppercase px-1">Renewal Notes</label>
+<textarea class="w-full bg-white border border-slate-200 rounded-twelve px-4 py-3 text-sm focus:ring-brand-gold focus:border-brand-gold card-shadow resize-none" placeholder="Enter any special conditions or clauses..." rows="3"></textarea>
+</div>
+<!-- Information Box -->
+<div class="bg-slate-100 rounded-twelve p-4 flex gap-3 items-start border border-slate-200" style="background-color: rgba(255, 255, 255, 0.2); border-color: rgba(0, 0, 0, 0.1);">
+<div class="text-slate-500 mt-0.5">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<p class="text-[11px] leading-relaxed text-brand-dark">
+          By confirming this renewal, a formal addendum will be generated for electronic signature. The updated rent will take effect on the new start date specified above.
+        </p>
+</div>
+</section>
+<!-- END: Renewal Details Form -->
+</main>
+<!-- BEGIN: Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 border-t border-slate-100 p-4 max-w-md mx-auto z-50" style="background-color: #C5A059; border-top-color: rgba(0,0,0,0.1);">
+<button class="w-full bg-brand-gold hover:bg-opacity-90 text-brand-dark font-bold py-4 rounded-twelve flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98]">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+      Save &amp; Confirm Renewal
+    </button>
+</div>
+<!-- END: Bottom Action Bar -->
+</body></html>

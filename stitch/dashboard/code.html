@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Mall - Property Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001f3d", // Luxury Navy
+                        "accent-gold": "#D4AF37", // Classic Gold
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1923",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .donut-segment {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Bar -->
+<header class="sticky top-0 z-50 bg-primary text-white px-4 py-4 flex items-center justify-between border-b border-accent-gold/30 shadow-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-accent-gold overflow-hidden bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-accent-gold">storefront</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-tight">Classic Mall</h1>
+<p class="text-[10px] uppercase tracking-widest text-accent-gold font-semibold">Management Suite</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-white/80 hover:text-accent-gold transition-colors">notifications</button>
+<div class="size-9 rounded-full bg-accent-gold/20 border border-accent-gold/50 flex items-center justify-center overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Corporate headshot of a property manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpLmyXWYSoPC3YJ_iPXh-2s2EB2vZ5c4Z2sWblkYQe6Km_BPKjKZC2bnGUt4uGXCalehH2S6ZgSDmogmp_DZT8gJHuJfhL1Mp8bZWPyGQqnrZWC-SDABUZCxUCFXgtEAN0OWGVuKtRW4PEZxgquej_cSaqz6YMvieKLpRYXr5ah5FDzQXCwKbnWFlzApcsbQwbGmuGAqdT0d4iK8Ba-OBwm24ADNjNDPjhSvHx5MrR1ZQCuhpRfMIFbS0BJlMEkf8irM30FaiKiO8"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Welcome Section -->
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-2xl font-bold text-primary dark:text-white">Dashboard</h2>
+<p class="text-slate-500 text-sm">Overview of your luxury retail spaces</p>
+</div>
+<!-- Metric Cards Grid -->
+<div class="grid grid-cols-2 gap-4 p-4">
+<!-- Total Tenants -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary dark:text-accent-gold">group</span>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">+2%</span>
+</div>
+<p class="text-2xl font-bold text-primary dark:text-white">124</p>
+<p class="text-xs text-slate-500 font-medium">Total Tenants</p>
+</div>
+<!-- Active Contracts -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary dark:text-accent-gold">description</span>
+<span class="text-[10px] font-bold text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded">Stable</span>
+</div>
+<p class="text-2xl font-bold text-primary dark:text-white">112</p>
+<p class="text-xs text-slate-500 font-medium">Active Contracts</p>
+</div>
+<!-- Expiring Soon -->
+<div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-xl shadow-sm border border-orange-200 dark:border-orange-800/50">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-orange-600">hourglass_top</span>
+</div>
+<p class="text-2xl font-bold text-orange-700 dark:text-orange-400">8</p>
+<p class="text-xs text-orange-600 dark:text-orange-400/80 font-semibold uppercase tracking-wider">Expiring Soon</p>
+</div>
+<!-- Expired -->
+<div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl shadow-sm border border-red-200 dark:border-red-800/50">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-red-600">emergency_home</span>
+</div>
+<p class="text-2xl font-bold text-red-700 dark:text-red-400">4</p>
+<p class="text-xs text-red-600 dark:text-red-400/80 font-semibold uppercase tracking-wider">Expired</p>
+</div>
+</div>
+<!-- Distribution & Activity Section -->
+<div class="px-4 flex flex-col gap-6">
+<!-- Contract Distribution (Donut Chart) -->
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+<h3 class="text-sm font-bold text-primary dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">pie_chart</span>
+                    Contract Status Distribution
+                </h3>
+<div class="flex items-center justify-around">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#f1f5f9" stroke-width="4"></circle>
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="16" stroke="#001f3d" stroke-dasharray="75 100" stroke-width="4"></circle>
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="16" stroke="#D4AF37" stroke-dasharray="15 100" stroke-dashoffset="-75" stroke-width="4"></circle>
+<circle class="donut-segment" cx="18" cy="18" fill="transparent" r="16" stroke="#ef4444" stroke-dasharray="10 100" stroke-dashoffset="-90" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold text-primary dark:text-white">124</span>
+<span class="text-[8px] uppercase text-slate-400 font-bold">Total</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary"></div>
+<span class="text-xs text-slate-600 dark:text-slate-400">Active (75%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-accent-gold"></div>
+<span class="text-xs text-slate-600 dark:text-slate-400">Expiring (15%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-red-500"></div>
+<span class="text-xs text-slate-600 dark:text-slate-400">Expired (10%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-primary dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-base">history</span>
+                        Recent Activity
+                    </h3>
+<button class="text-xs font-semibold text-accent-gold">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Activity Item 1 -->
+<div class="flex items-start gap-3">
+<div class="mt-1 size-8 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-orange-600 text-lg">warning</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-slate-700 dark:text-slate-300">
+<span class="font-bold text-primary dark:text-white">Shop 21 (Gucci)</span> expires in 10 days
+                            </p>
+<p class="text-[10px] text-slate-400 font-medium">2 hours ago</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex items-start gap-3">
+<div class="mt-1 size-8 rounded-lg bg-green-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600 text-lg">verified</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-slate-700 dark:text-slate-300">
+<span class="font-bold text-primary dark:text-white">Shop 05 (Starbucks)</span> contract renewed
+                            </p>
+<p class="text-[10px] text-slate-400 font-medium">5 hours ago</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex items-start gap-3">
+<div class="mt-1 size-8 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-600 text-lg">add_business</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-slate-700 dark:text-slate-300">
+                                New tenant application: <span class="font-bold text-primary dark:text-white">Rolex Boutique</span>
+</p>
+<p class="text-[10px] text-slate-400 font-medium">Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 pb-6 pt-2 z-50">
+<div class="flex items-center justify-around max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="p-1 rounded-xl bg-primary/10 text-primary transition-all">
+<span class="material-symbols-outlined active-icon">dashboard</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400" href="#">
+<div class="p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Tenants</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400" href="#">
+<div class="p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">description</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Contracts</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400" href="#">
+<div class="p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Reports</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400" href="#">
+<div class="p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<span class="text-[10px] font-semibold uppercase tracking-tighter">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Map/Background Reference Decor -->
+<div class="hidden">
+<!-- Using data-location for consistency with requirements if a map was needed -->
+<div data-location="Paris, France" style=""></div>
+</div>
+</body></html>

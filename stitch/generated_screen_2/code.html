@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Mall - Login</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'mall-navy': '#001f3d',
+            'mall-gold': '#c9a15b',
+            'mall-gold-dark': '#b38d4a',
+            'mall-gray': '#f8f9fa',
+            'mall-text-gray': '#6b7280',
+          },
+          borderRadius: {
+            'twelve': '12px',
+            'login-card': '2rem',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    body {
+      background-color: #f3f4f6;
+    }
+    /* Custom shadow for the login card as per the reference image */
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-mall-navy min-h-screen flex flex-col">
+<!-- BEGIN: Header -->
+<header class="bg-mall-navy pt-12 pb-16 flex flex-col items-center justify-center text-white relative overflow-hidden" data-purpose="main-header">
+<!-- Shopping Bag Icon -->
+<div class="mb-4">
+<svg class="w-12 h-12 text-mall-gold" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 6h-2c0-2.21-1.79-4-4-4S6 3.79 6 6H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .89 2 2h-4c0-1.11.89-2 2-2zm6 16H4V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"></path>
+</svg>
+</div>
+<!-- Brand Name -->
+<h1 class="text-3xl font-extrabold tracking-tight uppercase">Classic Mall</h1>
+<!-- Gold underline decoration -->
+<div class="mt-2 w-16 h-1 bg-mall-gold rounded-full"></div>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow px-6 -mt-10 mb-12" data-purpose="login-form-container">
+<!-- Login Card -->
+<section class="bg-white rounded-login-card card-shadow p-8 mx-auto max-w-md">
+<!-- Welcome Message -->
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold mb-3">Welcome Back</h2>
+<p class="text-mall-text-gray text-sm px-4">Please enter your details to access your account</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="space-y-6" method="POST">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-sm font-semibold" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-mall-gray border-none rounded-twelve focus:ring-2 focus:ring-mall-gold transition-all placeholder:text-gray-400" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-sm font-semibold" for="password">Password</label>
+<a class="text-xs font-semibold text-mall-gold-dark hover:text-mall-gold transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full pl-12 pr-12 py-4 bg-mall-gray border-none rounded-twelve focus:ring-2 focus:ring-mall-gold transition-all placeholder:text-gray-400" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer">
+<svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Remember Me Toggle -->
+<div class="flex items-center">
+<input class="h-5 w-5 rounded-full border-gray-300 text-mall-gold focus:ring-mall-gold" id="remember" name="remember" type="checkbox"/>
+<label class="ml-3 block text-sm text-mall-navy font-medium" for="remember">
+            Remember me on this device
+          </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 bg-mall-gold hover:bg-mall-gold-dark text-white font-bold rounded-twelve shadow-lg flex items-center justify-center space-x-2 transition-all transform active:scale-95" data-purpose="submit-login" type="submit">
+<span>Secure Login</span>
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</form>
+<!-- Divider -->
+<div class="my-8 flex items-center">
+<div class="flex-grow h-px bg-gray-200"></div>
+<span class="px-4 text-xs text-mall-text-gray font-medium">Or continue with</span>
+<div class="flex-grow h-px bg-gray-200"></div>
+</div>
+<!-- Social Login -->
+<div class="flex justify-center space-x-4 mb-10">
+<!-- Google Button -->
+<button class="p-4 border border-gray-100 rounded-twelve shadow-sm hover:bg-gray-50 transition-colors">
+<svg class="h-6 w-6" viewbox="0 0 48 48">
+<path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path>
+<path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" fill="#4285F4"></path>
+<path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path>
+<path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path>
+</svg>
+</button>
+<!-- Apple Button -->
+<button class="p-4 border border-gray-100 rounded-twelve shadow-sm hover:bg-gray-50 transition-colors">
+<svg class="h-6 w-6 text-slate-600" fill="currentColor" viewbox="0 0 384 512">
+<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path>
+</svg>
+</button>
+</div>
+<!-- Footer Signup Link -->
+<div class="text-center text-sm font-medium">
+        Don't have an account yet? <a class="text-mall-navy font-extrabold hover:underline" href="#">Create Account</a>
+</div>
+</section>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: FooterLinks -->
+<footer class="pb-8 px-6 text-center" data-purpose="page-footer">
+<div class="flex justify-center space-x-6 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+<a class="hover:text-mall-gold transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-mall-gold transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-mall-gold transition-colors" href="#">Help Center</a>
+</div>
+<div class="text-[10px] text-gray-400">
+      © 2024 Classic Mall International. All rights reserved.
+    </div>
+</footer>
+<!-- END: FooterLinks -->
+</body></html>

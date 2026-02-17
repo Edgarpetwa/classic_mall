@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Mall Dashboard</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'mall-dark': '#001f3d',
+            'mall-primary': '#001f3d',
+            'mall-accent-orange': '#f97316',
+            'mall-accent-red': '#ef4444',
+            'mall-light-bg': '#f8fafc',
+          },
+          borderRadius: {
+            'twelve': '12px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    body {
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Simple donut chart implementation using conic-gradient */
+    .donut-chart {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #001f3d 0deg 270deg,      /* Active 75% */
+        #eab308 270deg 324deg,   /* Expiring 15% */
+        #ef4444 324deg 360deg    /* Expired 10% */
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .donut-chart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 50%;
+    }
+    .donut-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 pb-24">
+<!-- BEGIN: MainHeader -->
+<header class="bg-mall-dark text-white p-5 pt-12 shadow-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="bg-yellow-500 p-2 rounded-lg">
+<svg class="h-6 w-6 text-mall-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight">Classic Mall</h1>
+<p class="text-xs tracking-widest text-slate-300 font-medium">MANAGEMENT SUITE</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative">
+<svg class="h-6 w-6 text-slate-300" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+<img alt="Profile" class="h-10 w-10 rounded-full border-2 border-slate-400" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA69bVaaObvqP1b6xEo0HrKXHpJ5Bc0Q338IgUutSC6yTmxF28InVOamlFWjdvY-8G1L6ASvyEs01CAcIrX9k7cNQy--o5-42Z818z52-T2DsN-iNAA3TltrkWW9_mYx27XNNidfogrNPQBeyjIMPsKnhW_WrW2UmDfDux2oCLSvqGFMjOFXezIhsnuAavc9esXuLvsMzkXkFBMcgeSOQKDPjhtS5yMZkTWZGqFVHuJ4X7dUE4_lvs8WFVsVibxBJDsER8iOwjDiuI"/>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main class="px-5 py-6 space-y-6">
+<!-- BEGIN: PageTitle -->
+<section>
+<h2 class="text-3xl font-bold text-mall-dark">Dashboard</h2>
+<p class="text-slate-500 mt-1">Overview of your luxury retail spaces</p>
+</section>
+<!-- END: PageTitle -->
+<!-- BEGIN: StatsGrid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Total Tenants Card -->
+<div class="bg-white p-4 rounded-twelve shadow-sm border border-slate-100 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="bg-slate-100 p-2 rounded-lg">
+<svg class="h-5 w-5 text-mall-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">+2%</span>
+</div>
+<div>
+<div class="text-2xl font-bold text-slate-800 leading-none">124</div>
+<div class="text-sm text-slate-500 font-medium">Total Tenants</div>
+</div>
+</div>
+<!-- Active Contracts Card -->
+<div class="bg-white p-4 rounded-twelve shadow-sm border border-slate-100 flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<div class="bg-slate-100 p-2 rounded-lg">
+<svg class="h-5 w-5 text-mall-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded-full text-[10px] uppercase">Stable</span>
+</div>
+<div>
+<div class="text-2xl font-bold text-slate-800 leading-none">112</div>
+<div class="text-sm text-slate-500 font-medium">Active Contracts</div>
+</div>
+</div>
+<!-- Expiring Soon Card -->
+<div class="bg-orange-50 p-4 rounded-twelve border border-orange-200 flex flex-col justify-between h-32">
+<div class="bg-white/60 w-fit p-2 rounded-lg">
+<svg class="h-5 w-5 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-2xl font-bold text-orange-700 leading-none">8</div>
+<div class="text-xs font-bold text-orange-600 uppercase tracking-wide">Expiring Soon</div>
+</div>
+</div>
+<!-- Expired Card -->
+<div class="bg-red-50 p-4 rounded-twelve border border-red-200 flex flex-col justify-between h-32">
+<div class="bg-white/60 w-fit p-2 rounded-lg">
+<svg class="h-5 w-5 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="text-2xl font-bold text-red-700 leading-none">4</div>
+<div class="text-xs font-bold text-red-600 uppercase tracking-wide">Expired</div>
+</div>
+</div>
+</section>
+<!-- END: StatsGrid -->
+<!-- BEGIN: ChartSection -->
+<section class="bg-white p-6 rounded-twelve shadow-sm border border-slate-100">
+<div class="flex items-center gap-2 mb-6">
+<svg class="h-5 w-5 text-mall-dark" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" fill-rule="evenodd"></path>
+</svg>
+<h3 class="font-bold text-mall-dark">Contract Status Distribution</h3>
+</div>
+<div class="flex items-center justify-around">
+<!-- Visual Donut -->
+<div class="donut-chart">
+<div class="donut-content">
+<div class="text-2xl font-bold text-mall-dark leading-none">124</div>
+<div class="text-[10px] uppercase font-bold text-slate-400">Total</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-mall-dark"></span>
+<span class="text-sm text-slate-600">Active (75%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+<span class="text-sm text-slate-600">Expiring (15%)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-red-500"></span>
+<span class="text-sm text-slate-600">Expired (10%)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ChartSection -->
+<!-- BEGIN: RecentActivity -->
+<section class="bg-white p-6 rounded-twelve shadow-sm border border-slate-100">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<svg class="h-5 w-5 text-mall-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<h3 class="font-bold text-mall-dark">Recent Activity</h3>
+</div>
+<button class="text-yellow-600 font-bold text-sm">View All</button>
+</div>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="bg-orange-100 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<svg class="h-5 w-5 text-orange-600" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div>
+<p class="text-sm"><span class="font-bold text-slate-800">Shop 21 (Gucci)</span> <span class="text-slate-600">expires in 10 days</span></p>
+<p class="text-xs text-slate-400 mt-0.5">2 hours ago</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<svg class="h-5 w-5 text-green-600" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.713 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.713 3.066 3.066 0 012.812 2.812 3.066 3.066 0 00.713 1.745 3.066 3.066 0 010 3.976 3.066 3.066 0 00-.713 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.713 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.713 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.713-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.713-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div>
+<p class="text-sm"><span class="font-bold text-slate-800">Shop 05 (Starbucks)</span> <span class="text-slate-600">contract renewed</span></p>
+<p class="text-xs text-slate-400 mt-0.5">5 hours ago</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4">
+<div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<svg class="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<p class="text-sm text-slate-600">New tenant application: <span class="font-bold text-slate-800">Rolex Boutique</span></p>
+<p class="text-xs text-slate-400 mt-0.5">Yesterday</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: RecentActivity -->
+</main>
+<!-- BEGIN: BottomNavigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 flex items-center justify-around py-2 shadow-[0_-4px_10px_rgba(0,0,0,0.03)] z-50">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="bg-slate-100 p-2 rounded-xl group-active:scale-95 transition-transform">
+<svg class="h-6 w-6 text-mall-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-mall-dark uppercase tracking-tight">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 opacity-50" href="#">
+<div class="p-2">
+<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tight">Tenants</span>
+</a>
+<a class="flex flex-col items-center gap-1 opacity-50" href="#">
+<div class="p-2">
+<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tight">Contracts</span>
+</a>
+<a class="flex flex-col items-center gap-1 opacity-50" href="#">
+<div class="p-2">
+<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tight">Reports</span>
+</a>
+<a class="flex flex-col items-center gap-1 opacity-50" href="#">
+<div class="p-2">
+<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-tight">Settings</span>
+</a>
+</nav>
+<!-- END: BottomNavigation -->
+</body></html>
