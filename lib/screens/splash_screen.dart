@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
+import '../services/auth_service.dart';
+import 'dashboard_screen.dart';
 import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,13 +17,24 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final _authService = AuthService();
+
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(seconds: 2), () {
-      if (!mounted) return;
+    _navigate();
+  }
+
+  Future<void> _navigate() async {
+    // Small delay to show splash nicely
+    await Future<void>.delayed(const Duration(seconds: 2));
+    final loggedIn = await _authService.isLoggedIn();
+    if (!mounted) return;
+    if (loggedIn) {
+      Navigator.of(context).pushReplacementNamed(DashboardScreen.routeName);
+    } else {
       Navigator.of(context).pushReplacementNamed(LoginScreen.routeName);
-    });
+    }
   }
 
   @override

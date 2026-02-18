@@ -8,6 +8,8 @@ import 'screens/tenants_list_screen.dart';
 import 'screens/tenant_details_screen.dart';
 import 'screens/contract_renewal_screen.dart';
 import 'screens/notifications_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/tenant_form_screen.dart';
 
 void main() {
   runApp(const ClassicMallApp());
@@ -31,6 +33,8 @@ class ClassicMallApp extends StatelessWidget {
         TenantDetailsScreen.routeName: (_) => const TenantDetailsScreen(),
         ContractRenewalScreen.routeName: (_) => const ContractRenewalScreen(),
         NotificationsScreen.routeName: (_) => const NotificationsScreen(),
+        ProfileScreen.routeName: (_) => const ProfileScreen(),
+        TenantFormScreen.routeName: (_) => const TenantFormScreen(),
       },
     );
   }

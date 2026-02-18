@@ -1,120 +1,183 @@
 import 'package:flutter/material.dart';
 
+import '../services/api_service.dart';
 import '../theme.dart';
 import 'tenant_details_screen.dart';
+import 'tenant_form_screen.dart';
 
-class TenantsListScreen extends StatelessWidget {
+class TenantsListScreen extends StatefulWidget {
   static const String routeName = '/tenants';
 
   const TenantsListScreen({super.key});
 
   @override
+  State<TenantsListScreen> createState() => _TenantsListScreenState();
+}
+
+class _TenantsListScreenState extends State<TenantsListScreen> {
+  final _api = ApiService();
+  List<dynamic> _tenants = [];
+  bool _loading = true;
+  final String _statusFilter = '';
+  String _search = '';
+  bool _changed = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final initialSearch = ModalRoute.of(context)?.settings.arguments as String?;
+    if (initialSearch != null && _search.isEmpty) {
+      _search = initialSearch;
+    }
+    _loadTenants();
+  }
+
+  Future<void> _loadTenants() async {
+    setState(() => _loading = true);
+    try {
+      final tenants =
+          await _api.fetchTenants(search: _search, status: _statusFilter);
+      if (!mounted) return;
+      setState(() {
+        _tenants = tenants;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(title: const Text('Tenants')),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(16),
-        itemCount: 12,
-        separatorBuilder: (context, index) => const SizedBox(height: 8),
-        itemBuilder: (context, index) {
-          final status = index % 3 == 0
-              ? 'Expiring soon'
-              : index % 3 == 1
-                  ? 'Active'
-                  : 'Overdue';
-          final Color badgeColor;
-          switch (status) {
-            case 'Expiring soon':
-              badgeColor = Colors.orange.shade400;
-              break;
-            case 'Overdue':
-              badgeColor = Colors.redAccent;
-              break;
-            default:
-              badgeColor = Colors.green.shade500;
-          }
-          return Card(
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: BorderSide(color: Colors.grey.shade200),
+    // ignore: deprecated_member_use
+    return WillPopScope(
+      onWillPop: () async {
+        Navigator.of(context).pop(_changed);
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        appBar: AppBar(
+          title: const Text('Tenants'),
+        ),
+        floatingActionButton: FloatingActionButton(
+          backgroundColor: AppColors.accentGold,
+          onPressed: () {
+            Navigator.of(context)
+                .pushNamed(TenantFormScreen.routeName)
+                .then((reloaded) {
+              if (reloaded == true) {
+                _changed = true;
+                _loadTenants();
+              }
+            });
+          },
+          child: const Icon(Icons.add),
+        ),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: TextField(
+                decoration: const InputDecoration(
+                  hintText: 'Search tenants by name',
+                  prefixIcon: Icon(Icons.search),
+                ),
+                onChanged: (value) {
+                  _search = value;
+                  _loadTenants();
+                },
+              ),
             ),
-            child: ListTile(
-              onTap: () {
-                Navigator.of(context).pushNamed(
-                  TenantDetailsScreen.routeName,
-                  arguments: 'Tenant ${index + 1}',
-                );
-              },
-              leading: CircleAvatar(
-                backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-                child: Text(
-                  'T${index + 1}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-              title: Text(
-                'Tenant ${index + 1}',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Unit B${3} • Classic Mall',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: badgeColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          status.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 1.4,
-                            color: badgeColor,
+            const SizedBox(height: 8),
+            Expanded(
+              child: _loading
+                  ? const Center(child: CircularProgressIndicator())
+                  : ListView.separated(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: _tenants.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      itemBuilder: (context, index) {
+                        final tenant = _tenants[index] as Map<String, dynamic>;
+                        final status = (tenant['status'] ?? 'active') as String;
+
+                        Color badgeColor;
+                        String statusLabel;
+
+                        switch (status) {
+                          case 'expiring':
+                            badgeColor = Colors.orange.shade400;
+                            statusLabel = 'Expiring Soon';
+                            break;
+                          case 'overdue':
+                            badgeColor = Colors.redAccent;
+                            statusLabel = 'Overdue';
+                            break;
+                          default:
+                            badgeColor = Colors.green.shade500;
+                            statusLabel = 'Active';
+                        }
+
+                        return Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
                           ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Due: 30 Aug 2024',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF94A3B8),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              trailing: const Icon(
-                Icons.chevron_right,
-                color: Color(0xFF94A3B8),
-              ),
+                          child: ListTile(
+                            onTap: () {
+                              Navigator.of(context).pushNamed(
+                                TenantDetailsScreen.routeName,
+                                arguments: tenant['id'],
+                              );
+                            },
+                            leading: CircleAvatar(
+                              backgroundColor:
+                                  AppColors.primary.withValues(alpha: 0.12),
+                              child: Text(
+                                (tenant['name'] as String)
+                                    .substring(0, 1)
+                                    .toUpperCase(),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            title: Text(
+                              tenant['name'] ?? '',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: badgeColor.withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    statusLabel,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: badgeColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                          ),
+                        );
+                      },
+                    ),
             ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }

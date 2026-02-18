@@ -38,7 +38,10 @@ ThemeData buildLightTheme() {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderSide: const BorderSide(
+          color: AppColors.primary,
+          width: 1.5,
+        ),
       ),
     ),
     checkboxTheme: CheckboxThemeData(
@@ -54,12 +57,16 @@ ThemeData buildLightTheme() {
         backgroundColor: AppColors.accentGold,
         foregroundColor: Colors.white,
         minimumSize: const Size.fromHeight(52),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
         elevation: 4,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: AppColors.accentGoldDark),
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.accentGoldDark,
+      ),
     ),
   );
 }
