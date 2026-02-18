@@ -51,6 +51,17 @@ db.serialize(() => {
     )
   `);
 
+  db.run(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password TEXT,
+      provider TEXT NOT NULL DEFAULT 'email',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `);
+
   // Seed some demo tenants if table is empty
   db.get('SELECT COUNT(*) AS count FROM tenants', (err, row) => {
     if (err) {

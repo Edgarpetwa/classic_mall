@@ -72,4 +72,98 @@ class AuthService {
 
     throw Exception(message);
   }
+
+  Future<void> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final url = Uri.parse('$_baseUrl/api/register');
+
+    final response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'name': name, 'email': email, 'password': password}),
+    );
+
+    if (response.statusCode == 201) {
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_tokenKey, data['token'] as String);
+      final user = data['user'] as Map<String, dynamic>;
+      await prefs.setString(_emailKey, user['email'] as String);
+      await prefs.setString(_nameKey, user['name'] as String);
+      await prefs.setString(_roleKey, user['role'] as String);
+      return;
+    }
+
+    final message = () {
+      try {
+        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        return decoded['error']?.toString() ?? 'Registration failed';
+      } catch (_) {
+        return 'Registration failed';
+      }
+    }();
+
+    throw Exception(message);
+  }
+
+  Future<String> forgotPassword({required String email}) async {
+    final url = Uri.parse('$_baseUrl/api/forgot-password');
+
+    final response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email}),
+    );
+
+    final data = jsonDecode(response.body) as Map<String, dynamic>;
+
+    if (response.statusCode == 200) {
+      return data['message'] as String;
+    }
+
+    throw Exception(data['error']?.toString() ?? 'Failed to send reset link');
+  }
+
+  Future<void> socialLogin({
+    required String provider,
+    required String email,
+    String? displayName,
+  }) async {
+    final url = Uri.parse('$_baseUrl/api/social-login');
+
+    final response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'provider': provider,
+        'email': email,
+        'displayName': displayName ?? email.split('@')[0],
+      }),
+    );
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_tokenKey, data['token'] as String);
+      final user = data['user'] as Map<String, dynamic>;
+      await prefs.setString(_emailKey, user['email'] as String);
+      await prefs.setString(_nameKey, user['name'] as String);
+      await prefs.setString(_roleKey, user['role'] as String);
+      return;
+    }
+
+    final message = () {
+      try {
+        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        return decoded['error']?.toString() ?? 'Social login failed';
+      } catch (_) {
+        return 'Social login failed';
+      }
+    }();
+
+    throw Exception(message);
+  }
 }

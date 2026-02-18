@@ -13,8 +13,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'classic-mall-backend' });
 });
 
-// Very simple login endpoint for demo purposes.
-// In a real app you would hash passwords and use JWTs over HTTPS.
+// Login – checks hardcoded admin first, then the users table.
 app.post('/api/login', (req, res) => {
   const { email, password } = req.body || {};
 
@@ -26,15 +25,130 @@ app.post('/api/login', (req, res) => {
   if (email === 'admin@classicmall.com' && password === 'Admin@123') {
     return res.json({
       token: 'demo-token',
-      user: {
-        email,
-        role: 'admin',
-        name: 'Mall Administrator',
-      },
+      user: { email, role: 'admin', name: 'Mall Administrator' },
     });
   }
 
-  return res.status(401).json({ error: 'Invalid email or password' });
+  // Check users table
+  db.get(
+    'SELECT id, name, email, provider FROM users WHERE email = ? AND password = ?',
+    [email, password],
+    (err, row) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ error: 'Server error' });
+      }
+      if (!row) {
+        return res.status(401).json({ error: 'Invalid email or password' });
+      }
+      return res.json({
+        token: `user-token-${row.id}`,
+        user: { email: row.email, role: 'user', name: row.name },
+      });
+    },
+  );
+});
+
+// Register a new account
+app.post('/api/register', (req, res) => {
+  const { name, email, password } = req.body || {};
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'Name, email and password are required' });
+  }
+
+  if (password.length < 6) {
+    return res.status(400).json({ error: 'Password must be at least 6 characters' });
+  }
+
+  db.run(
+    'INSERT INTO users (name, email, password, provider) VALUES (?, ?, ?, ?)',
+    [name, email, password, 'email'],
+    function insertUserCb(err) {
+      if (err) {
+        if (err.message && err.message.includes('UNIQUE')) {
+          return res.status(409).json({ error: 'An account with this email already exists' });
+        }
+        console.error(err);
+        return res.status(500).json({ error: 'Failed to create account' });
+      }
+      return res.status(201).json({
+        token: `user-token-${this.lastID}`,
+        user: { email, role: 'user', name },
+      });
+    },
+  );
+});
+
+// Forgot password (simulated – logs reset token to console)
+app.post('/api/forgot-password', (req, res) => {
+  const { email } = req.body || {};
+
+  if (!email) {
+    return res.status(400).json({ error: 'Email is required' });
+  }
+
+  // Check hardcoded admin
+  if (email === 'admin@classicmall.com') {
+    const token = Math.random().toString(36).substring(2, 10);
+    console.log(`[RESET] Admin password reset token: ${token}`);
+    return res.json({ message: 'Password reset link has been sent to your email' });
+  }
+
+  // Check users table
+  db.get('SELECT id FROM users WHERE email = ?', [email], (err, row) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Server error' });
+    }
+    if (!row) {
+      return res.status(404).json({ error: 'No account found with this email' });
+    }
+    const token = Math.random().toString(36).substring(2, 10);
+    console.log(`[RESET] Password reset token for ${email}: ${token}`);
+    return res.json({ message: 'Password reset link has been sent to your email' });
+  });
+});
+
+// Social login (Google / Apple stub)
+app.post('/api/social-login', (req, res) => {
+  const { provider, displayName, email } = req.body || {};
+
+  if (!provider || !email) {
+    return res.status(400).json({ error: 'Provider and email are required' });
+  }
+
+  const name = displayName || email.split('@')[0];
+
+  // Upsert: insert if not exists, otherwise select
+  db.get('SELECT id, name, email FROM users WHERE email = ?', [email], (err, row) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Server error' });
+    }
+
+    if (row) {
+      return res.json({
+        token: `social-token-${row.id}`,
+        user: { email: row.email, role: 'user', name: row.name },
+      });
+    }
+
+    db.run(
+      'INSERT INTO users (name, email, password, provider) VALUES (?, ?, NULL, ?)',
+      [name, email, provider],
+      function insertSocialCb(insertErr) {
+        if (insertErr) {
+          console.error(insertErr);
+          return res.status(500).json({ error: 'Failed to create account' });
+        }
+        return res.status(201).json({
+          token: `social-token-${this.lastID}`,
+          user: { email, role: 'user', name },
+        });
+      },
+    );
+  });
 });
 
 // Dashboard summary stats

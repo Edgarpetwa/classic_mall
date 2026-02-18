@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme.dart';
 import 'dashboard_screen.dart';
+import 'forgot_password_screen.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = '/login';
@@ -40,6 +42,119 @@ class _LoginScreenState extends State<LoginScreen> {
       await _authService.login(
         email: _emailController.text.trim(),
         password: _passwordController.text,
+      );
+      if (!mounted) return;
+      Navigator.of(context).pushReplacementNamed(DashboardScreen.routeName);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _onSocialLogin(String provider) async {
+    final nameCtrl = TextEditingController();
+    final emailCtrl = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            Icon(
+              provider == 'google'
+                  ? Icons.g_mobiledata_rounded
+                  : Icons.apple,
+              size: 28,
+              color: AppColors.primary,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              'Sign in with ${provider == 'google' ? 'Google' : 'Apple'}',
+              style: const TextStyle(fontSize: 18),
+            ),
+          ],
+        ),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Display Name',
+                  hintText: 'John Doe',
+                  prefixIcon:
+                      Icon(Icons.person_outline, color: Color(0xFF94A3B8)),
+                ),
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  hintText: 'name@gmail.com',
+                  prefixIcon:
+                      Icon(Icons.mail_outline, color: Color(0xFF94A3B8)),
+                ),
+                validator: (v) {
+                  if (v == null || v.isEmpty) return 'Email is required';
+                  if (!v.contains('@')) return 'Enter a valid email';
+                  return null;
+                },
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (formKey.currentState?.validate() ?? false) {
+                Navigator.of(ctx).pop(true);
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.accentGold,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
+            ),
+            child: const Text('Continue'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    setState(() {
+      _loading = true;
+    });
+
+    try {
+      await _authService.socialLogin(
+        provider: provider,
+        email: emailCtrl.text.trim(),
+        displayName: nameCtrl.text.trim(),
       );
       if (!mounted) return;
       Navigator.of(context).pushReplacementNamed(DashboardScreen.routeName);
@@ -198,7 +313,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
                                 TextButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    Navigator.of(context).pushNamed(
+                                        ForgotPasswordScreen.routeName);
+                                  },
                                   style: TextButton.styleFrom(
                                     padding: EdgeInsets.zero,
                                     tapTargetSize:
@@ -345,38 +463,46 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                             const SizedBox(height: 16),
-                            const Row(
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 _SocialIcon(
                                   icon: Icons.g_mobiledata_rounded,
                                   label: 'Google',
+                                  onTap: () => _onSocialLogin('google'),
                                 ),
-                                SizedBox(width: 16),
+                                const SizedBox(width: 16),
                                 _SocialIcon(
                                   icon: Icons.apple,
                                   label: 'Apple',
+                                  onTap: () => _onSocialLogin('apple'),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 20),
-                            const Center(
-                              child: Text.rich(
-                                TextSpan(
-                                  text: "Don't have an account yet? ",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF64748B),
-                                  ),
-                                  children: [
-                                    TextSpan(
-                                      text: 'Create Account',
-                                      style: TextStyle(
-                                        color: AppColors.primary,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                            Center(
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.of(context)
+                                      .pushNamed(RegisterScreen.routeName);
+                                },
+                                child: const Text.rich(
+                                  TextSpan(
+                                    text: "Don't have an account yet? ",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF64748B),
                                     ),
-                                  ],
+                                    children: [
+                                      TextSpan(
+                                        text: 'Create Account',
+                                        style: TextStyle(
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -430,17 +556,19 @@ class _LoginScreenState extends State<LoginScreen> {
 class _SocialIcon extends StatelessWidget {
   final IconData icon;
   final String label;
+  final VoidCallback onTap;
 
   const _SocialIcon({
     required this.icon,
     required this.label,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
